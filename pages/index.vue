@@ -11,12 +11,11 @@
     />
 
     <OrganismsHomeStory
-      :pack-art="latestExpansion?.coverImage"
-      :pack-title="latestExpansion?.name"
       :cards="storyCards"
       :hit-card="hitCard"
       :pack="featuredPack"
       :pack-cards="featuredPackCards"
+      :pack-ready="packResolved"
       :singles-url="singlesUrl"
     />
 
@@ -41,12 +40,12 @@ import { translateCategory } from "~/data/menu";
 import { productToShowcaseCard } from "~/utils/showcaseCards";
 import { PACK_HAND_SIZE, useBoosterPacks } from "~/composables/useBoosterPacks";
 import { SITE_DESCRIPTION, SITE_TITLE } from "~/utils/seo";
-import type { CmsExpansion, CmsMenu, CmsProduct } from "~/types/shop";
+import type { CmsMenu, CmsProduct } from "~/types/shop";
 import type { HomeCategory } from "~/types/homeCategory.type";
 import type { ShowcaseCard } from "~/types/showcaseCard.type";
 
 const { t, te, locale } = useI18n();
-const { getHome, getExpansions, getMenu, getProducts } = useShop();
+const { getHome, getMenu, getProducts } = useShop();
 const { packs, cardsBySet, loadPacks, loadCards } = useBoosterPacks();
 
 const loading = ref(true);
@@ -55,7 +54,6 @@ const home = ref<{
   whatsNew: CmsProduct[];
   deals: CmsProduct[];
 }>({ highlights: [], whatsNew: [], deals: [] });
-const latestExpansion = ref<CmsExpansion | null>(null);
 
 /**
  * La vetrina si chiede già sul server, così le carte dell'hero sono nell'HTML
@@ -174,6 +172,11 @@ const singlesUrl = computed(() =>
 );
 
 /* La busta del racconto: la prima in vendita con abbastanza carte del set. */
+/**
+ * Finché la scelta della busta non è chiusa la busta non si mostra: prima
+ * appariva quella disegnata e poi, a dati arrivati, quella vera al suo posto.
+ */
+const packResolved = ref(false);
 const featuredPack = computed(() => packs.value[0] ?? null);
 const featuredPackCards = computed(() =>
   featuredPack.value ? (cardsBySet.value[featuredPack.value.expansionSlug] ?? []) : [],
@@ -203,10 +206,6 @@ onMounted(() => {
       .finally(() => (loading.value = false));
   }
 
-  getExpansions({ limit: 1, minProducts: 20 })
-    .then((result) => (latestExpansion.value = result.items[0] ?? null))
-    .catch(() => {});
-
   getProducts({ available: true, perPage: 1 })
     .then((result) => (totalProducts.value = result.total || null))
     .catch(() => {});
@@ -217,7 +216,8 @@ onMounted(() => {
       menu.value = result.tree ?? [];
       return loadFeaturedPack();
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => (packResolved.value = true));
 });
 
 usePageSeo({ title: SITE_TITLE, description: SITE_DESCRIPTION });

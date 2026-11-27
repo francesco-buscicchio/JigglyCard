@@ -57,19 +57,22 @@
           <div class="story__halo" :style="haloStyle"></div>
 
           <div class="story__pack" :class="{ 'story__pack--real': pack }" :style="packStyle">
-            <AtomsProductPack
-              v-if="pack"
-              :image="pack.image"
-              :alt="pack.name"
-              :tear-progress="tear"
-            />
-            <AtomsBoosterPack
-              v-else
-              :art="packArt"
-              :title="packTitle"
-              :subtitle="t('home.immersive.story.packSubtitle')"
-              :tear-progress="tear"
-            />
+            <template v-if="packReady">
+              <AtomsProductPack
+                v-if="pack"
+                :image="pack.image"
+                :alt="pack.name"
+                :tear-progress="tear"
+              />
+              <!-- Senza busta vera, una busta del negozio senza illustrazione:
+                   una carta singola dentro una busta sembrerebbe un prodotto
+                   che non vendiamo. -->
+              <AtomsBoosterPack
+                v-else
+                :subtitle="t('home.immersive.story.packSubtitle')"
+                :tear-progress="tear"
+              />
+            </template>
           </div>
 
           <div
@@ -132,21 +135,20 @@ import {
  */
 const props = withDefaults(
   defineProps<{
-    packArt?: string;
-    packTitle?: string;
     cards: ShowcaseCard[];
     hitCard?: ShowcaseCard | null;
     /** Busta reale e carte del suo set: se bastano, hanno la precedenza. */
     pack?: BoosterPack | null;
     packCards?: ShowcaseCard[];
+    /** Falso finché la busta è in caricamento: niente busta provvisoria. */
+    packReady?: boolean;
     singlesUrl?: string;
   }>(),
   {
-    packArt: "",
-    packTitle: "",
     hitCard: null,
     pack: null,
     packCards: () => [],
+    packReady: true,
     singlesUrl: "/pokemon/all",
   },
 );
@@ -169,10 +171,6 @@ const commons = computed(() =>
   packRanked.value.length
     ? packRanked.value.slice(-4)
     : withFallbackCards(props.cards, 4, [hit.value.key]),
-);
-
-const packTitle = computed(
-  () => props.packTitle || t("home.immersive.story.packTitleFallback"),
 );
 
 const chapters = computed(() => [
@@ -489,6 +487,24 @@ const haloStyle = computed(() => ({
 .story__pack {
   z-index: 10;
   width: min(34%, 30svh);
+}
+
+/* La busta compare quando è decisa, senza scatti. */
+.story__pack > * {
+  animation: story-pack-in 0.5s ease-out both;
+}
+
+@keyframes story-pack-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__pack > * {
+    animation: none;
+  }
 }
 
 .story__card {
