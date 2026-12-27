@@ -70,7 +70,8 @@
 import type { ProductType } from "~/types/product.type";
 import { Parallax } from "swiper/modules";
 import "swiper/css";
-import type { Swiper } from "swiper/types";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import type { Swiper as SwiperInstance } from "swiper/types";
 
 const { t } = useI18n();
 const props = defineProps({
@@ -85,7 +86,7 @@ const props = defineProps({
 });
 const currentIndex = ref(0);
 const productList = computed(() => props.products.slice(0, 9));
-const controlledSwiper = ref<Swiper | null>(null);
+const controlledSwiper = ref<SwiperInstance | null>(null);
 const initialSlideIndex = computed(() => 1);
 const lastSlideIndex = computed(() =>
   Math.max(productList.value.length - 1, 0)
@@ -96,7 +97,7 @@ const isNextDisabled = computed(
 );
 const skeletonItems = [0, 1, 2];
 
-const onSwiperInit = (swiper: Swiper) => {
+const onSwiperInit = (swiper: SwiperInstance) => {
   controlledSwiper.value = swiper;
   if (swiper.activeIndex !== initialSlideIndex.value) {
     swiper.slideTo(initialSlideIndex.value, 0);
@@ -106,7 +107,7 @@ const onSwiperInit = (swiper: Swiper) => {
   currentIndex.value = swiper.activeIndex;
 };
 
-const onSlideChange = (swiper: Swiper) => {
+const onSlideChange = (swiper: SwiperInstance) => {
   currentIndex.value = swiper.activeIndex;
 };
 

@@ -90,7 +90,8 @@ import { useRouter } from "vue-router";
 import "swiper/swiper-bundle.css";
 import type { PropType } from "vue";
 import type { CmsExpansion } from "~/types/shop";
-import type { Swiper } from "swiper/types";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import type { Swiper as SwiperInstance } from "swiper/types";
 
 const props = defineProps({
   slides: {
@@ -144,7 +145,7 @@ function updateIndex(index: number) {
   controlledSwiper.value.slideTo(index);
 }
 
-const setControlledSwiper = (swiper: Swiper) => {
+const setControlledSwiper = (swiper: SwiperInstance) => {
   controlledSwiper.value = swiper;
 };
 

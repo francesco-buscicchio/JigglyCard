@@ -90,10 +90,7 @@ export default defineNuxtConfig({
     "~/assets/css/forms.scss",
   ],
   modules: [
-    "@nuxt/image",
-    "nuxt-icon",
     "@nuxtjs/google-fonts",
-    "nuxt-swiper",
     "@nuxt/ui",
     "@nuxtjs/i18n",
     "@formkit/nuxt",
@@ -112,14 +109,13 @@ export default defineNuxtConfig({
   // sul server, così la pagina arriva già nella lingua giusta.
   //
   // Una lingua per ogni paese in cui si spedisce (vedi data/countries.ts),
-  // col nome scritto nella lingua stessa per il selettore. I file si caricano
-  // solo quando servono (`lazy`): chi visita il sito scarica la sua lingua,
-  // non tutte. Irlanda e Malta usano l'inglese, il Lussemburgo francese e
-  // tedesco.
+  // col nome scritto nella lingua stessa per il selettore. I file stanno in
+  // i18n/locales e si caricano solo quando servono: chi visita il sito
+  // scarica la sua lingua, non tutte. Irlanda e Malta usano l'inglese, il
+  // Lussemburgo francese e tedesco.
   i18n: {
     strategy: "no_prefix",
     defaultLocale: "it",
-    lazy: true,
     langDir: "locales",
     locales: [
       { code: "it", language: "it-IT", name: "Italiano", file: "it.json" },

@@ -14,18 +14,16 @@
     "@formkit/nuxt": "^1.6.3",
     "@nuxt/ui": "^2.16.0",
     "@nuxtjs/google-fonts": "^3.2.0",
-    "@nuxtjs/i18n": "^8.3.1",
+    "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^0.5.5",
     "@stripe/stripe-js": "^7.3.1",
-    "axios": "^1.7.2",
     "consola": "^3.2.3",
-    "nodemailer": "^6.10.1",
+    "nodemailer": "^10.1.4",
     "nuxt": "^3.10.3",
     "nuxt-gtag": "^3.0.1",
-    "nuxt-swiper": "^1.2.2",
     "pinia": "^2.2.3",
     "stripe": "^18.2.0",
-    "swiper": "^11.1.4",
+    "swiper": "^12.1.4",
     "typescript": "^5.8.2",
     "vue": "^3.4.19",
     "vue-router": "^4.3.0",
@@ -33,10 +31,8 @@
   },
   "devDependencies": {
     "@nuxt/icon": "^1.4.5",
-    "@nuxt/image": "^1.4.0",
     "@types/nodemailer": "^8.0.2",
     "autoprefixer": "^10.4.17",
-    "nuxt-icon": "^0.6.10",
     "ofetch": "^1.4.1",
     "postcss": "^8.4.35",
     "sass": "^1.71.1",
@@ -44,5 +40,18 @@
   },
   "resolutions": {
     "vite": "^6.3.2"
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "parse5": "^8.1.1",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "readdir-glob": {
+      "minimatch": "^11.0.8"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }

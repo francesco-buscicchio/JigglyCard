@@ -60,7 +60,9 @@
 </template>
 
 <script setup lang="ts">
-import type { Swiper } from "swiper/types";
+import "swiper/css";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import type { Swiper as SwiperInstance } from "swiper/types";
 import { ref } from "vue";
 import type { ProductType } from "~/types/productType.type";
 
@@ -102,7 +104,7 @@ const containerClass = computed(() => {
 
 const titleClass = computed(() => "carousel-section__title");
 
-const setControlledSwiper = (swiper: Swiper) => {
+const setControlledSwiper = (swiper: SwiperInstance) => {
   controlledSwiper.value = swiper;
 };
 
